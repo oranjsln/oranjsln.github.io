@@ -54,7 +54,13 @@
       btn.disabled = true;
       status.className = "form-status";
       status.textContent = "Sending…";
-      fetch(form.action, { method: "POST", body: new FormData(form) })
+      // The Accept header tells Formspree to reply with JSON instead of
+      // redirecting the browser to its hosted thank-you page.
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      })
         .then(function (res) {
           if (!res.ok) throw new Error("Request failed");
           form.reset();
